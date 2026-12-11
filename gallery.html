@@ -1,223 +1,488 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>My Gallery | Syafi</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* =================================
+           SIMPLE PERSONAL GALLERY
+        ================================= */
+
+        .gallery-page {
+            background: #F1EEE7;
+            color: #1E3557;
+            overflow-x: hidden;
+        }
+
+        .gallery-hero {
+            min-height: 65vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .gallery-hero .eyebrow {
+            color: #CD9675;
+            letter-spacing: 4px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .gallery-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(45px, 7vw, 85px);
+            line-height: 1.1;
+            margin: 20px 0;
+        }
+
+        .gallery-hero h1 span {
+            color: #CD9675;
+        }
+
+        .gallery-hero p.description {
+            max-width: 550px;
+            line-height: 1.8;
+            color: #788493;
+        }
+
+        .gallery-divider {
+            width: 65px;
+            height: 3px;
+            background: #CD9675;
+            margin: 25px auto;
+            border-radius: 10px;
+        }
+
+        /* GALLERY SECTION */
+
+        .memory-section {
+            padding: 60px 8%;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .memory-heading {
+            margin-bottom: 35px;
+        }
+
+        .memory-heading small {
+            color: #CD9675;
+            letter-spacing: 3px;
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        .memory-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 4vw, 45px);
+            margin-top: 10px;
+        }
+
+        .memory-heading p {
+            color: #788493;
+            margin-top: 10px;
+            line-height: 1.7;
+        }
+
+        /* PHOTO GRID */
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .memory-card {
+            background: #FFFDFA;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid #E3DED5;
+            box-shadow: 0 8px 25px rgba(30, 53, 87, 0.06);
+            transition: 0.4s ease;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 35px rgba(30, 53, 87, 0.13);
+        }
+
+        .memory-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            transition: 0.5s ease;
+        }
+
+        .memory-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .memory-image {
+            overflow: hidden;
+        }
+
+        .memory-caption {
+            padding: 22px;
+        }
+
+        .memory-caption span {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #CD9675;
+            font-weight: 700;
+        }
+
+        .memory-caption h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            margin: 8px 0;
+            color: #1E3557;
+        }
+
+        .memory-caption p {
+            color: #788493;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* CLOSING SECTION */
+
+        .gallery-ending {
+            text-align: center;
+            padding: 90px 20px;
+            background: #1E3557;
+            color: #FFFDFA;
+            margin-top: 60px;
+        }
+
+        .gallery-ending small {
+            color: #CD9675;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .gallery-ending h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(35px, 5vw, 55px);
+            margin: 20px 0;
+        }
+
+        .gallery-ending p {
+            max-width: 500px;
+            margin: auto;
+            line-height: 1.8;
+            color: #D9DEE5;
+        }
+
+        .gallery-ending a {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 13px 28px;
+            background: #CD9675;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .gallery-ending a:hover {
+            background: #FFFDFA;
+            color: #1E3557;
+            transform: translateY(-4px);
+        }
+
+        /* FOOTER */
+
+        .gallery-page footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: #788493;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 700px) {
+
+            .memory-section {
+                padding: 45px 6%;
+            }
+
+            .memory-grid {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .memory-card img {
+                height: 260px;
+            }
+
+            .gallery-hero {
+                min-height: 55vh;
+            }
+        }
+
+        /* REDUCE MOTION */
+
+        @media (prefers-reduced-motion: reduce) {
+            .memory-card,
+            .memory-card img,
+            .gallery-ending a {
+                transition: none;
+            }
+        }
+
+    </style>
 </head>
 
-<body>
+<body class="gallery-page">
 
-<nav class="navbar">
-    <h2 class="logo">My<span>Portfolio.</span></h2>
-    <div class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="skills.html">Skills</a>
-        <a href="favourite.html">favourite</a>
-        <a href="gallery.html" class="active">Gallery</a>
-        <a href="experience.html">Experience</a>
-        <a href="contact.html">Contact</a>
-    </div>
-</nav>
+    <!-- NAVIGATION -->
 
-<!-- Gallery Hero -->
-<section class="gallery-hero">
-    <p class="gallery-eyebrow">MY MEMORIES & EXPERIENCES</p>
-    <h1>Every Picture Tells<br><span>A Story.</span></h1>
-    <p class="gallery-intro">
-        A little collection of moments, experiences and memories
-        that make my journey meaningful.
-    </p>
-    <a href="#memories" class="gallery-explore">Explore My Memories ↓</a>
-    <div class="hero-decoration">MEMORIES • MOMENTS • LIFE</div>
-</section>
+    <nav class="navbar">
 
-<!-- Introduction -->
-<section class="gallery-intro-section" id="memories">
-    <div class="gallery-intro-image">
-        <img src="image2.jpg" alt="My personal picture">
-        <span class="image-caption">01 / A LITTLE ABOUT ME</span>
-    </div>
+        <h2 class="logo">My<span>Portfolio.</span></h2>
 
-    <div class="gallery-intro-text">
-        <p class="small-heading">WELCOME TO MY WORLD</p>
-        <h2>A Collection<br>of My <span>Memories.</span></h2>
-
-        <p>
-            Welcome to my personal gallery! This section showcases
-            some of my memorable moments, experiences and activities
-            throughout my life.
-        </p>
-
-        <p>
-            From my university journey at UiTM Segamat to my
-            industrial training experience, every moment has helped
-            me gain new knowledge and develop myself.
-        </p>
-
-        <p>
-            I also enjoy motorcycles, automotive activities and
-            creative projects. These pictures represent some of
-            the things I enjoy doing.
-        </p>
-    </div>
-</section>
-
-<!-- University -->
-<section class="gallery-section">
-    <div class="gallery-section-heading">
-        <div>
-            <p class="small-heading"></p>
-            <h2>University Life</h2>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="education.html">Education</a>
+            <a href="skills.html">Skills</a>
+            <a href="favourite.html">Favourite</a>
+            <a href="gallery.html" class="active">Gallery</a>
+            <a href="experience.html">Experience</a>
+            <a href="contact.html">Contact</a>
         </div>
-        <p>My journey as an Information Management student.</p>
-    </div>
 
-    <div class="photo-grid two-column">
-        <article class="photo-card">
-            <img src="image3.jpg" alt="UiTM Segamat">
-            <div class="photo-caption">
-                <span>01</span>
-                <div>
-                    <h3>UiTM Segamat</h3>
-                    <p>My university journey and campus life.</p>
-                </div>
-            </div>
-        </article>
-
-        <article class="photo-card">
-            <img src="image4.jpg" alt="University activities">
-            <div class="photo-caption">
-                <span>02</span>
-                <div>
-                    <h3>University Activities</h3>
-                    <p>Assignments, presentations and friendships.</p>
-                </div>
-            </div>
-        </article>
-    </div>
-</section>
+    </nav>
 
 
-<!-- Hobbies -->
-<section class="gallery-section hobbies-section">
-    <div class="gallery-section-heading">
-        <div>
-            <p class="small-heading"></p>
-            <h2>My Hobbies & Interests</h2>
+    <!-- HERO -->
+
+    <section class="gallery-hero">
+
+        <p class="eyebrow">MY PERSONAL COLLECTION</p>
+
+        <h1>
+            My Memories,<br>
+            <span>My Stories.</span>
+        </h1>
+
+        <div class="gallery-divider"></div>
+
+        <p class="description">
+            A collection of special moments with my family
+            and friends. Every picture holds a memory
+            that I will always appreciate.
+        </p>
+
+    </section>
+
+
+    <!-- FAMILY GALLERY -->
+
+    <section class="memory-section">
+
+        <div class="memory-heading">
+
+            <small>CHAPTER 01</small>
+
+            <h2>My Lovely Family.</h2>
+
+            <p>
+                The people who have always been part of my journey
+                and supported me throughout my life.
+            </p>
+
         </div>
-        <p>The things I enjoy doing in my free time.</p>
-    </div>
 
-    <div class="photo-grid two-column">
-        <article class="photo-card">
-            <img src="image5.jpg" alt="Motorcycle hobby">
-            <div class="photo-caption">
-                <span>01</span>
-                <div>
-                    <h3>Motorcycle Passion</h3>
-                    <p>Motorcycle modifications and automotive projects.</p>
+
+        <div class="memory-grid">
+
+            <!-- FAMILY PHOTO 1 -->
+
+            <article class="memory-card">
+
+                <div class="memory-image">
+
+                    <img src="image11.jpg"
+                         alt="My family">
+
                 </div>
-            </div>
-        </article>
 
-        <article class="photo-card">
-            <img src="image9.jpg" alt="Creative projects">
-            <div class="photo-caption">
-                <span>02</span>
-                <div>
-                    <h3>Playing Futsal</h3>
-                    <p>Spendtime with friend.</p>
+                <div class="memory-caption">
+
+                    <span>FAMILY MEMORY 01</span>
+
+                    <h3>My Beautiful Family</h3>
+
+                    <p>
+                        A special moment with the people
+                        who mean the most to me.
+                    </p>
+
                 </div>
-            </div>
-        </article>
-    </div>
-</section>
 
-<!-- Video Gallery -->
-<section class="video-section">
-    <div class="video-heading">
-        <p class="small-heading">WATCH MY JOURNEY</p>
-        <h2>My Videos & <span>Highlights.</span></h2>
+            </article>
+
+
+            <!-- FAMILY PHOTO 2 -->
+
+            <article class="memory-card">
+
+                <div class="memory-image">
+
+                    <img src="image25.jpg"
+                         alt="Family memories">
+
+                </div>
+
+                <div class="memory-caption">
+
+                    <span>FAMILY MEMORY 02</span>
+
+                    <h3>Moments Together</h3>
+
+                    <p>
+                        Creating unforgettable memories
+                        with my beloved family.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- FRIENDS GALLERY -->
+
+    <section class="memory-section">
+
+        <div class="memory-heading">
+
+            <small>CHAPTER 02</small>
+
+            <h2>My Amazing Friends.</h2>
+
+            <p>
+                Good friends make every experience
+                more meaningful and memorable.
+            </p>
+
+        </div>
+
+
+        <div class="memory-grid">
+
+            <!-- FRIEND PHOTO 1 -->
+
+            <article class="memory-card">
+
+                <div class="memory-image">
+
+                    <img src="image4.jpg"
+                         alt="My friends">
+
+                </div>
+
+                <div class="memory-caption">
+
+                    <span>FRIENDSHIP MEMORY 01</span>
+
+                    <h3>Good Times Together</h3>
+
+                    <p>
+                        Enjoying special moments and
+                        unforgettable experiences with friends.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- FRIEND PHOTO 2 -->
+
+            <article class="memory-card">
+
+                <div class="memory-image">
+
+                    <img src="image3.jpg"
+                         alt="Memorable moments with friends">
+
+                </div>
+
+                <div class="memory-caption">
+
+                    <span>FRIENDSHIP MEMORY 02</span>
+
+                    <h3>Memories With Friends</h3>
+
+                    <p>
+                        Every friendship brings different
+                        stories and valuable memories.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- CLOSING -->
+
+    <section class="gallery-ending">
+
+        <small>THANK YOU FOR VISITING</small>
+
+        <h2>Memories That Last Forever.</h2>
+
         <p>
-            Some moments are better experienced through videos.
-            Here are two videos that I would like to share.
+            Life is made of little moments that become
+            beautiful memories. I am grateful for every
+            person and experience in my journey.
         </p>
-    </div>
 
-    <div class="video-grid">
+        <a href="contact.html">
+            Let's Connect ↗
+        </a>
 
-        <!-- VIDEO 1 -->
-        <article class="video-card">
-            <div class="video-frame">
-                <video controls preload="metadata">
-                    <source src="videos/video4.mp4" 
-                    Your browser does not support video playback.
-                </video>
-            </div>
-            <div class="video-info">
-                <span>VIDEO 01</span>
-                <h3>My First Video</h3>
-                <p>A special moment from my personal collection.</p>
-            </div>
-        </article>
+    </section>
 
-        <!-- VIDEO 2 -->
-        <article class="video-card">
-            <div class="video-frame">
-                <video controls preload="metadata">
-                    <source src="videos/video5.mp4"
-                    Your browser does not support video playback.
-                </video>
-            </div>
-            <div class="video-info">
-                <span>VIDEO 02</span>
-                <h3>My Second Video</h3>
-                <p>Another memorable experience worth sharing.</p>
-            </div>
-        </article>
 
-    </div>
-</section>
+    <!-- FOOTER -->
 
-<!-- Personal Memories -->
-<section class="gallery-feature memory-feature">
-    <div class="feature-image">
-        <img src="image11.jpg" alt="Personal memories">
-    </div>
-    <div class="feature-content">
-        <p class="small-heading"></p>
-        <h2>Every Moment <span>Matters.</span></h2>
+    <footer>
+
         <p>
-            These pictures capture some meaningful moments in my
-            life with friends, family and the people around me.
+            &copy; 2026 Muhammad Syafi Danish |
+            My Personal Portfolio
         </p>
-        <p>
-            I believe every experience creates memories and lessons
-            that help me become a better person.
-        </p>
-        <span class="feature-label">MY PERSONAL MEMORIES</span>
-    </div>
-</section>
 
-<!-- Closing -->
-<section class="gallery-ending">
-    <p class="small-heading">THANK YOU FOR VISITING</p>
-    <h2>More Memories.<br><span>More Stories.</span></h2>
-    <p>
-        Every journey has a story. This is just a small part
-        of mine. Thank you for being here!
-    </p>
-    <a href="contact.html" class="btn">Let's Connect ↗</a>
-</section>
+        <p>Designed and Developed by Syafi</p>
 
-<footer>
-    <p>&copy; 2026 Muhammad Syafi Danish | My Personal Portfolio</p>
-    <p>Designed and Developed by Syafi</p>
-</footer>
+    </footer>
 
-<script src="script.js"></script>
+
+    <script src="script.js"></script>
+
 </body>
 </html>
