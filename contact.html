@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Me | Syafi</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* CONTACT DETAILS */
+
+        .contact-details {
+            padding: 50px 8%;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .contact-info,
+        .contact-form {
+            padding: 30px;
+            border-radius: 15px;
+            background: #ffffff;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-info h3,
+        .contact-form h3 {
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            margin-bottom: 18px;
+            line-height: 1.7;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .contact-form textarea {
+            height: 130px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .social-links {
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin-right: 15px;
+            margin-bottom: 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* ANIMATED BACKGROUND */
+
+        .contact-page {
+            position: relative;
+            isolation: isolate;
+            background: #F1EEE7 !important;
+            overflow-x: hidden;
+        }
+
+        .contact-page::before {
+            content: "";
+            position: fixed;
+            inset: -15%;
+            z-index: -1;
+            pointer-events: none;
+
+            background:
+                radial-gradient(
+                    circle at 15% 25%,
+                    rgba(205, 150, 117, 0.22),
+                    transparent 25%
+                ),
+                radial-gradient(
+                    circle at 85% 35%,
+                    rgba(30, 53, 87, 0.13),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 50% 90%,
+                    rgba(205, 150, 117, 0.16),
+                    transparent 30%
+                );
+
+            animation: backgroundFloat 14s ease-in-out infinite alternate;
+        }
+
+        .contact-page::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+
+            background-image:
+                linear-gradient(
+                    rgba(30, 53, 87, 0.035) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(30, 53, 87, 0.035) 1px,
+                    transparent 1px
+                );
+
+            background-size: 55px 55px;
+            opacity: 0.55;
+
+            mask-image: linear-gradient(
+                to bottom,
+                black,
+                transparent 85%
+            );
+
+            animation: gridFloat 25s linear infinite;
+        }
+
+        @keyframes backgroundFloat {
+            0% {
+                transform: translate3d(-2%, -1%, 0) scale(1);
+            }
+
+            50% {
+                transform: translate3d(2%, 2%, 0) scale(1.05);
+            }
+
+            100% {
+                transform: translate3d(-1%, 3%, 0) scale(1.02);
+            }
+        }
+
+        @keyframes gridFloat {
+            from {
+                background-position: 0 0;
+            }
+
+            to {
+                background-position: 55px 55px;
+            }
+        }
+
+        .contact-page nav,
+        .contact-page section,
+        .contact-page footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .contact-page::before,
+            .contact-page::after {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="contact-page">
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <h2 class="logo">My<span>Portfolio.</span></h2>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="education.html">Education</a>
+            <a href="skills.html">Skills</a>
+            <a href="favourite.html">Favourite</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="experience.html">Experience</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+    </nav>
+
+
+    <!-- CONTACT INTRODUCTION -->
+
+    <section class="about">
+
+        <div class="section-title">
+            <p>LET'S CONNECT</p>
+            <h2>Contact Me</h2>
+        </div>
+
+        <div class="about-content">
+
+            <div class="about-text">
+
+                <h3>Get In Touch With Me</h3>
+
+                <p>
+                    Hello! Thank you for visiting my
+                    personal portfolio website.
+                    I am always open to new opportunities,
+                    learning experiences and connections.
+                </p>
+
+                <p>
+                    If you would like to know more about me,
+                    my education, skills or personal interests,
+                    feel free to contact me.
+                </p>
+
+                <p>
+                    I would be happy to connect and
+                    communicate with you.
+                </p>
+
+            </div>
+
+            <div class="about-image">
+                <img src="image24.jpg" alt="Muhammad Syafi Danish">
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT INFORMATION AND FORM -->
+
+    <section class="contact-details">
+
+        <div class="section-title">
+            <p>MY CONTACT INFORMATION</p>
+            <h2>Let's Talk</h2>
+        </div>
+
+        <div class="contact-container">
+
+            <!-- PERSONAL INFORMATION -->
+
+            <div class="contact-info">
+
+                <h3>Contact Information</h3>
+
+                <p>
+                    <strong>Name:</strong><br>
+                    Muhammad Syafi Danish Bin Suhari
+                </p>
+
+                <p>
+                    <strong>Location:</strong><br>
+                    Skudai, Johor, Malaysia
+                </p>
+
+                <p>
+                    <strong>Education:</strong><br>
+                    Diploma in Information Management<br>
+                    UiTM Kampus Segamat, Johor
+                </p>
+
+                <p>
+                    <strong>Email:</strong><br>
+                    <a href="mailto:fisya272@gmail.com">
+                        fisya272@gmail.com
+                    </a>
+                </p>
+
+                <!-- SOCIAL MEDIA -->
+
+                <div class="social-links">
+
+                    <h3>Follow Me</h3>
+
+                    <a
+                        href="https://www.instagram.com/_syaffff_"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Instagram
+                    </a>
+
+                    <a
+                        href="https://www.tiktok.com/@whosyaff_?_r=1&_t=ZS-9C8mNy1dImq"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        TikTok
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTACT FORM -->
+
+            <div class="contact-form">
+
+                <h3>Send Me a Message</h3>
+
+                <form
+                    action="mailto:fisya272@gmail.com"
+                    method="post"
+                    enctype="text/plain">
+
+                    <input
+                        type="text"
+                        name="Name"
+                        placeholder="Your Name"
+                        required>
+
+                    <input
+                        type="email"
+                        name="Email"
+                        placeholder="Your Email"
+                        required>
+
+                    <input
+                        type="text"
+                        name="Subject"
+                        placeholder="Subject"
+                        required>
+
+                    <textarea
+                        name="Message"
+                        placeholder="Write your message here..."
+                        required></textarea>
+
+                    <button type="submit" class="btn">
+                        Send Message
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- THANK YOU SECTION -->
+
+    <section class="contact">
+
+        <div class="contact-box">
+
+            <h3>Thank You for Visiting My Portfolio!</h3>
+
+            <p>
+                I appreciate your time in exploring
+                my personal website. Feel free to
+                connect with me and stay in touch.
+            </p>
+
+            <a href="index.html" class="btn">
+                Back to Home
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            &copy; 2026 Muhammad Syafi Danish |
+            My Personal Portfolio
+        </p>
+
+        <p>Designed and Developed by Syafi</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>

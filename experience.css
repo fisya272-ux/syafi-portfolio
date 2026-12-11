@@ -1,0 +1,1347 @@
+
+/* =========================================
+   EXPERIENCE PAGE
+   Original Portfolio Theme
+========================================= */
+
+/*
+   Original colours:
+   Primary   : #1D3557
+   Secondary : #457B9D
+   Accent    : #C69575
+   Background: Use original style.css background
+*/
+
+
+/* =========================================
+   EXPERIENCE SECTION
+========================================= */
+
+.experience-section {
+
+    min-height: 90vh;
+    padding: 100px 8%;
+
+    display: flex;
+    align-items: center;
+
+    position: relative;
+    overflow: hidden;
+
+}
+
+
+/* Main Container */
+
+.experience-container {
+
+    width: 100%;
+    max-width: 1250px;
+
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+    gap: 80px;
+
+    position: relative;
+    z-index: 2;
+
+}
+
+
+/* =========================================
+   BACKGROUND DECORATION
+========================================= */
+
+.experience-decoration {
+
+    position: absolute;
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    opacity: 0.12;
+
+    animation: floating 7s ease-in-out infinite;
+
+}
+
+.decoration-one {
+
+    width: 260px;
+    height: 260px;
+
+    background: var(--accent, #C69575);
+
+    top: -100px;
+    right: -70px;
+
+}
+
+.decoration-two {
+
+    width: 190px;
+    height: 190px;
+
+    background: var(--secondary, #457B9D);
+
+    bottom: -80px;
+    left: -60px;
+
+    animation-delay: 2s;
+
+}
+
+
+/* =========================================
+   IMAGE SECTION
+========================================= */
+
+.experience-image {
+
+    position: relative;
+
+}
+
+.image-frame {
+
+    width: 100%;
+    height: 510px;
+
+    position: relative;
+    overflow: hidden;
+
+    border-radius: 8px 75px 8px 75px;
+
+    box-shadow:
+        18px 18px 0 rgba(198,149,117,0.22);
+
+    transition: 0.5s ease;
+
+}
+
+.image-frame img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    display: block;
+
+    transition: transform 0.8s ease;
+
+}
+
+.image-frame:hover img {
+
+    transform: scale(1.10);
+
+}
+
+.image-frame:hover {
+
+    transform: translateY(-8px);
+
+    box-shadow:
+        22px 22px 0 rgba(198,149,117,0.35);
+
+}
+
+
+/* Image Overlay */
+
+.image-overlay {
+
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: flex-end;
+
+    padding: 30px;
+
+    background: linear-gradient(
+        to top,
+        rgba(29,53,87,0.65),
+        transparent 65%
+    );
+
+}
+
+.image-overlay p {
+
+    color: white;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+}
+
+
+/* Image Number */
+
+.image-number {
+
+    position: absolute;
+
+    top: -25px;
+    right: -20px;
+
+    width: 85px;
+    height: 85px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--primary, #1D3557);
+    color: white;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+
+    border: 7px solid var(--background, #EFEAE3);
+
+    animation: floating 4s ease-in-out infinite;
+
+}
+
+
+/* Image Caption */
+
+.image-caption {
+
+    display: flex;
+    gap: 12px;
+
+    margin-top: 25px;
+
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 700;
+
+    color: var(--accent, #C69575);
+
+}
+
+
+/* =========================================
+   EXPERIENCE CONTENT
+========================================= */
+
+.experience-content {
+
+    position: relative;
+
+}
+
+
+/* Small Heading */
+
+.experience-eyebrow {
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 4px;
+
+    color: var(--accent, #C69575);
+
+    margin-bottom: 25px;
+
+}
+
+.experience-eyebrow::before {
+
+    content: "";
+
+    width: 35px;
+    height: 2px;
+
+    background: var(--accent, #C69575);
+
+}
+
+
+/* Main Title */
+
+.experience-title {
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: clamp(40px, 5vw, 65px);
+
+    line-height: 1.15;
+
+    color: var(--primary, #1D3557);
+
+    margin-bottom: 28px;
+
+}
+
+.experience-title span {
+
+    display: block;
+
+    color: var(--accent, #C69575);
+
+    font-style: italic;
+
+}
+
+
+/* Paragraph */
+
+.experience-description {
+
+    color: var(--secondary, #457B9D);
+
+    font-size: 15px;
+
+    line-height: 2;
+
+    margin-bottom: 17px;
+
+    max-width: 550px;
+
+}
+
+
+/* =========================================
+   EXPERIENCE INFORMATION CARD
+========================================= */
+
+.experience-card {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 18px;
+
+    padding: 23px;
+
+    margin-top: 28px;
+
+    background: rgba(255,255,255,0.30);
+
+    border: 1px solid rgba(198,149,117,0.35);
+
+    border-left: 4px solid var(--accent, #C69575);
+
+    border-radius: 5px 18px 18px 5px;
+
+    transition: 0.4s ease;
+
+}
+
+.experience-card:hover {
+
+    transform: translateX(10px);
+
+    background: rgba(255,255,255,0.55);
+
+    box-shadow:
+        0 15px 35px rgba(29,53,87,0.08);
+
+}
+
+.card-icon {
+
+    font-size: 30px;
+
+    color: var(--accent, #C69575);
+
+}
+
+.experience-card h3 {
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 20px;
+
+    color: var(--primary, #1D3557);
+
+    margin-bottom: 9px;
+
+}
+
+.experience-card p {
+
+    color: var(--secondary, #457B9D);
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+}
+
+
+/* =========================================
+   EXPERIENCE SKILL TAGS
+========================================= */
+
+.experience-tags {
+
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 25px;
+
+}
+
+.experience-tags span {
+
+    padding: 9px 15px;
+
+    border: 1px solid var(--accent, #C69575);
+
+    border-radius: 30px;
+
+    color: var(--primary, #1D3557);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    transition: 0.35s ease;
+
+}
+
+.experience-tags span:hover {
+
+    background: var(--primary, #1D3557);
+
+    color: white;
+
+    border-color: var(--primary, #1D3557);
+
+    transform: translateY(-5px);
+
+}
+
+
+/* Bottom Label */
+
+.experience-label {
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 32px;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+    color: var(--accent, #C69575);
+
+}
+
+.experience-label::before {
+
+    content: "";
+
+    width: 30px;
+    height: 1px;
+
+    background: var(--accent, #C69575);
+
+}
+
+
+/* =========================================
+   WORK EXPERIENCE SECTION
+========================================= */
+
+.work-experience-section {
+
+    padding: 100px 8% 110px;
+
+    position: relative;
+    overflow: hidden;
+
+}
+
+.work-container {
+
+    width: 100%;
+    max-width: 1250px;
+
+    margin: auto;
+
+    position: relative;
+    z-index: 2;
+
+}
+
+
+/* Background Decoration */
+
+.work-decoration {
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+
+    background: var(--accent, #C69575);
+
+    opacity: 0.08;
+
+    right: -150px;
+    top: 20%;
+
+    filter: blur(2px);
+
+}
+
+
+/* =========================================
+   WORK HEADING
+========================================= */
+
+.work-heading {
+
+    max-width: 700px;
+
+    margin-bottom: 45px;
+
+}
+
+.work-eyebrow {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 4px;
+
+    color: var(--accent, #C69575);
+
+    margin-bottom: 22px;
+
+}
+
+.work-eyebrow::before {
+
+    content: "";
+
+    width: 35px;
+    height: 2px;
+
+    background: var(--accent, #C69575);
+
+}
+
+.work-heading h2 {
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: clamp(38px, 5vw, 58px);
+
+    color: var(--primary, #1D3557);
+
+    line-height: 1.2;
+
+    margin-bottom: 20px;
+
+}
+
+.work-heading h2 span {
+
+    color: var(--accent, #C69575);
+
+    font-style: italic;
+
+}
+
+.work-intro {
+
+    color: var(--secondary, #457B9D);
+
+    font-size: 15px;
+
+    line-height: 2;
+
+}
+
+
+/* =========================================
+   WORK EXPERIENCE CARD
+========================================= */
+
+.work-card {
+
+    display: grid;
+
+    grid-template-columns: 260px 1fr;
+
+    gap: 40px;
+
+    padding: 45px;
+
+    border: 1px solid rgba(198,149,117,0.35);
+
+    border-radius: 5px 40px 5px 40px;
+
+    background: rgba(255,255,255,0.30);
+
+    box-shadow:
+        0 15px 40px rgba(29,53,87,0.05);
+
+    transition: 0.5s ease;
+
+}
+
+.work-card:hover {
+
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 25px 50px rgba(29,53,87,0.10);
+
+}
+
+
+/* Left Side */
+
+.work-left {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 30px;
+
+}
+
+.work-number {
+
+    width: 85px;
+    height: 85px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--primary, #1D3557);
+
+    color: white;
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 26px;
+
+    box-shadow:
+        0 10px 25px rgba(29,53,87,0.15);
+
+    transition: 0.4s ease;
+
+}
+
+.work-card:hover .work-number {
+
+    transform: rotate(10deg) scale(1.08);
+
+}
+
+.work-company p {
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    font-weight: 800;
+
+    color: var(--accent, #C69575);
+
+    margin-bottom: 12px;
+
+}
+
+.work-company h3 {
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 30px;
+
+    color: var(--primary, #1D3557);
+
+    margin-bottom: 10px;
+
+}
+
+.work-company span {
+
+    color: var(--secondary, #457B9D);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* Right Side */
+
+.work-details {
+
+    min-width: 0;
+
+}
+
+.work-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+}
+
+.work-category {
+
+    color: var(--accent, #C69575);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 12px;
+
+}
+
+.work-top h3 {
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 25px;
+
+    color: var(--primary, #1D3557);
+
+}
+
+.work-status {
+
+    color: var(--accent, #C69575);
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    border: 1px solid var(--accent, #C69575);
+
+    padding: 9px 14px;
+
+    border-radius: 30px;
+
+}
+
+
+/* Divider */
+
+.work-divider {
+
+    width: 100%;
+
+    height: 1px;
+
+    background: rgba(198,149,117,0.4);
+
+    margin: 25px 0;
+
+}
+
+
+/* Work Description */
+
+.work-details > p {
+
+    color: var(--secondary, #457B9D);
+
+    font-size: 14px;
+
+    line-height: 2;
+
+    margin-bottom: 17px;
+
+}
+
+
+/* Work Tags */
+
+.work-tags {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 25px;
+
+}
+
+.work-tags span {
+
+    padding: 9px 15px;
+
+    border: 1px solid var(--accent, #C69575);
+
+    border-radius: 30px;
+
+    color: var(--primary, #1D3557);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    transition: 0.35s ease;
+
+}
+
+.work-tags span:hover {
+
+    background: var(--primary, #1D3557);
+
+    color: white;
+
+    transform: translateY(-4px);
+
+}
+
+
+/* =========================================
+   CLOSING MESSAGE
+========================================= */
+
+.work-closing {
+
+    max-width: 750px;
+
+    margin: 75px auto 0;
+
+    text-align: center;
+
+}
+
+.closing-line {
+
+    width: 60px;
+    height: 2px;
+
+    background: var(--accent, #C69575);
+
+    margin: 0 auto 25px;
+
+}
+
+.work-closing p {
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 23px;
+
+    line-height: 1.7;
+
+    color: var(--primary, #1D3557);
+
+}
+
+.work-closing span {
+
+    display: block;
+
+    margin-top: 25px;
+
+    color: var(--accent, #C69575);
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    font-weight: 800;
+
+}
+
+
+/* =========================================
+   REVEAL ANIMATION
+========================================= */
+
+.reveal {
+
+    opacity: 0;
+
+    transform: translateY(35px);
+
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s ease;
+
+}
+
+.reveal.active {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+
+/* =========================================
+   FLOATING ANIMATION
+========================================= */
+
+@keyframes floating {
+
+    0%, 100% {
+
+        transform: translateY(0);
+
+    }
+
+    50% {
+
+        transform: translateY(-15px);
+
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .experience-container {
+
+        gap: 45px;
+
+    }
+
+    .image-frame {
+
+        height: 430px;
+
+    }
+
+    .experience-title {
+
+        font-size: 45px;
+
+    }
+
+    .work-card {
+
+        grid-template-columns: 200px 1fr;
+
+        gap: 25px;
+
+        padding: 30px;
+
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .experience-section {
+
+        padding: 80px 7%;
+
+    }
+
+    .experience-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 55px;
+
+    }
+
+    .image-frame {
+
+        height: 420px;
+
+    }
+
+    .experience-title {
+
+        font-size: 45px;
+
+    }
+
+    .work-experience-section {
+
+        padding: 75px 7% 85px;
+
+    }
+
+    .work-card {
+
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+
+        padding: 25px;
+
+    }
+
+    .work-left {
+
+        flex-direction: row;
+
+        align-items: center;
+
+        gap: 25px;
+
+    }
+
+    .work-number {
+
+        width: 70px;
+        height: 70px;
+
+        font-size: 22px;
+
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .experience-section {
+
+        padding: 65px 7%;
+
+    }
+
+    .image-frame {
+
+        height: 320px;
+
+        border-radius: 8px 45px 8px 45px;
+
+    }
+
+    .image-number {
+
+        width: 65px;
+        height: 65px;
+
+        font-size: 19px;
+
+        right: -12px;
+
+    }
+
+    .experience-title {
+
+        font-size: 38px;
+
+    }
+
+    .experience-description {
+
+        font-size: 13px;
+
+    }
+
+    .experience-card {
+
+        padding: 17px;
+
+    }
+
+    .experience-tags span,
+    .work-tags span {
+
+        font-size: 10px;
+
+    }
+
+    .work-heading h2 {
+
+        font-size: 38px;
+
+    }
+
+    .work-company h3 {
+
+        font-size: 24px;
+
+    }
+
+    .work-top h3 {
+
+        font-size: 21px;
+
+    }
+
+    .work-details > p {
+
+        font-size: 13px;
+
+    }
+
+    .work-closing p {
+
+        font-size: 19px;
+
+    }
+
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .experience-decoration,
+    .image-number {
+
+        animation: none;
+
+    }
+
+    .reveal {
+
+        opacity: 1;
+        transform: none;
+        transition: none;
+
+    }
+
+}
+
+/* =====================================
+   MARRYBROWN IMAGE DESIGN
+===================================== */
+
+.work-card {
+
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 50px;
+
+}
+
+/* Image Container */
+
+.work-image {
+    position: relative;
+    width: 100%;
+}
+
+/* Image Frame */
+
+.work-image-frame {
+
+    width: 100%;
+    height: 430px;
+
+    position: relative;
+    overflow: hidden;
+
+    border-radius: 8px 65px 8px 65px;
+
+    box-shadow:
+        15px 15px 0 rgba(198,149,117,0.22);
+
+    transition: 0.5s ease;
+
+}
+
+.work-image-frame img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: transform 0.8s ease;
+
+}
+
+.work-image-frame:hover img {
+    transform: scale(1.1);
+}
+
+.work-image-frame:hover {
+    transform: translateY(-7px);
+}
+
+/* Image Overlay */
+
+.work-image-overlay {
+
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: flex-end;
+
+    padding: 25px;
+
+    background: linear-gradient(
+        to top,
+        rgba(29,53,87,0.7),
+        transparent 65%
+    );
+
+}
+
+.work-image-overlay p {
+
+    color: white;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+}
+
+/* Image Caption */
+
+.work-image-caption {
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 25px;
+
+    color: var(--accent, #C69575);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+}
+
+/* Number */
+
+.work-details {
+    position: relative;
+}
+
+.work-number {
+
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--primary, #1D3557);
+    color: white;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+
+    margin-bottom: 25px;
+
+    transition: 0.4s ease;
+
+}
+
+.work-card:hover .work-number {
+    transform: rotate(10deg) scale(1.08);
+}
+
+/* Work Status */
+
+.work-status {
+
+    display: inline-block;
+
+    margin-top: 25px;
+
+    color: var(--accent, #C69575);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .work-card {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .work-image-frame {
+        height: 350px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .work-image-frame {
+        height: 290px;
+        border-radius: 8px 40px 8px 40px;
+    }
+
+}

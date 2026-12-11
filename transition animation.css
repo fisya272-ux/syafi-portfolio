@@ -1,0 +1,235 @@
+
+/* ==========================================
+   PAGE TRANSITION ANIMATION
+   HOME | ABOUT | SKILLS | GALLERY | CONTACT
+========================================== */
+
+/* Initial page loading animation */
+body {
+    opacity: 0;
+    animation: pageEnter 0.7s ease forwards;
+}
+
+/* Page entrance */
+@keyframes pageEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Page exit animation */
+body.fade-out {
+    opacity: 0;
+    transform: translateY(-15px);
+    transition: opacity 0.4s ease,
+                transform 0.4s ease;
+}
+
+
+/* ==========================================
+   NAVIGATION ANIMATION
+========================================== */
+
+.navbar {
+    transition: background 0.4s ease,
+                box-shadow 0.4s ease;
+}
+
+.nav-links a {
+    position: relative;
+    transition: color 0.3s ease,
+                transform 0.3s ease;
+}
+
+/* Navigation hover */
+.nav-links a:hover {
+    color: var(--accent);
+    transform: translateY(-3px);
+}
+
+/* Animated underline */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -6px;
+    left: 0;
+    background: var(--accent);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+
+/* ==========================================
+   SECTION REVEAL ANIMATION
+========================================== */
+
+section {
+    animation: sectionEnter 0.8s ease both;
+}
+
+@keyframes sectionEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   HERO IMAGE ANIMATION
+========================================== */
+
+.hero-image img {
+    animation: imageFloat 4s ease-in-out infinite;
+}
+
+@keyframes imageFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+
+/* ==========================================
+   BUTTON HOVER ANIMATION
+========================================== */
+
+.btn {
+    transition: all 0.35s ease;
+}
+
+.btn:hover {
+    background: var(--secondary);
+    border-color: var(--secondary);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(29, 53, 87, 0.18);
+}
+
+
+/* ==========================================
+   SKILL CARD ANIMATION
+========================================== */
+
+.skill-card,
+.interest-card {
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease,
+                border-color 0.4s ease;
+}
+
+.skill-card:hover,
+.interest-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(29, 53, 87, 0.12);
+    border-color: var(--accent);
+}
+
+
+/* ==========================================
+   GALLERY IMAGE ANIMATION
+========================================== */
+
+.gallery-content img {
+    transition: transform 0.5s ease,
+                box-shadow 0.5s ease;
+}
+
+.gallery-content img:hover {
+    transform: scale(1.04);
+    box-shadow: var(--shadow);
+}
+
+
+/* ==========================================
+   ABOUT IMAGE ANIMATION
+========================================== */
+
+.about-image img {
+    transition: transform 0.5s ease,
+                box-shadow 0.5s ease;
+}
+
+.about-image img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 15px 35px rgba(29, 53, 87, 0.15);
+}
+
+
+/* ==========================================
+   CONTACT BOX ANIMATION
+========================================== */
+
+.contact-box {
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease;
+}
+
+.contact-box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(29, 53, 87, 0.13);
+}
+
+
+/* ==========================================
+   FOOTER ANIMATION
+========================================== */
+
+footer {
+    transition: background 0.4s ease;
+}
+
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    body {
+        opacity: 1;
+        animation: none;
+        transition: none;
+    }
+
+    body.fade-out {
+        opacity: 1;
+        transform: none;
+    }
+
+    .hero-image img {
+        animation: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
